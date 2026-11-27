@@ -143,7 +143,9 @@
     "CapitalExpenditureCategorySetupPath": "#txtCapexCatCode,#txtDesc,#chkActive,bankAcc_input",
     "CapitalExpenditureCategorySetupColumn": "CapexCatCode text,CapexCatDesc text,Active checkbox,DefaultAccount dropdown",
     "CapitalExpenditureProgramSetupPath": "#txtCapexProgramCode,#txtDesc,#chkActive,#capexProgRcdType,status_input,category_input,project_input,#DateCall,#DateStart,#DateComplete,acc_input,spinbutton*0",
-    "CapitalExpenditureProgramSetupColumn": "CapexCode text,CapexDesc text,Active checkbox,RcdType text,Status dropdown,Category dropdown,Project dropdown,DateCalling date,DateStart date,DateComplete date,Account dropdown,AwardedAmt numeric"
+    "CapitalExpenditureProgramSetupColumn": "CapexCode text,CapexDesc text,Active checkbox,RcdType text,Status dropdown,Category dropdown,Project dropdown,DateCalling date,DateStart date,DateComplete date,Account dropdown,AwardedAmt numeric",
+    "CapitalExpenditureProjectSetupPath": "#txtCapexProjCode,#txtDesc,#chkActive,#capexProjRcdType",
+    "CapitalExpenditureProjectSetupColumn": "CapexProjCode text,CapexProjDesc text,Active checkbox,RcdType text"
   },
 
   "GridPath": {

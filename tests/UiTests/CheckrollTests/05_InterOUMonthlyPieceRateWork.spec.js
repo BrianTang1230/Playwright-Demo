@@ -55,7 +55,7 @@ const gridPaths = GridPath[keyName + "Grid"].split(",");
 const cellsIndex = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]];
 
 test.describe.serial("Inter-OU Monthly Piece Rate Work Tests", async () => {
-  if (region === "IND") test.skip(true);
+  region === "IND" && test.skip();
   // ---------------- Before All ----------------
   test.beforeAll("Setup Excel, DB, and initial data", async ({ excel }) => {
     // Change Current Form and Phase

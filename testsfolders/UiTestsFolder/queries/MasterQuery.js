@@ -1752,6 +1752,24 @@ function masterSQLCommand(formName) {
       `;
       break;
 
+      case 'Cash Setup':
+      sqlCommand = `
+      SELECT A.CashCode,
+      A.CashDesc,
+      A.CashName,
+      CASE A.Active
+        WHEN 1 THEN 'True'
+        WHEN 0 THEN 'False'
+      END AS Active,
+      B.AccNum + ' - ' + B.AccDesc AS CashAccount,
+      C.CurrCode
+      FROM GMS_CashStp A
+      LEFT JOIN GMS_AccMas B ON A.CashAccKey = B.AccKey
+      LEFT JOIN GMS_CurrencyStp C ON A.CurrKey = C.CurrKey
+      WHERE A.CashCode = @Code
+      `;
+      break;
+
     default:
       throw new Error(`Unknown formName: ${formName}`);
   }
@@ -1977,6 +1995,12 @@ function masterTreeViewSQLCommand(formName) {
       ouTable: 'GMS_BankStpOU',
       key: 'BankKey',
       whereCol: 'BankCode'
+    },
+    'Cash Setup': {
+      table: 'GMS_CashStp',
+      ouTable: 'GMS_CashStpOU',
+      key: 'CashKey',
+      whereCol: 'CashCode'
     }
   };
 

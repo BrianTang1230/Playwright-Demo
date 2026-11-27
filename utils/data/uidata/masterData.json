@@ -145,7 +145,9 @@
     "CapitalExpenditureProgramSetupPath": "#txtCapexProgramCode,#txtDesc,#chkActive,#capexProgRcdType,status_input,category_input,project_input,#DateCall,#DateStart,#DateComplete,acc_input,spinbutton*0",
     "CapitalExpenditureProgramSetupColumn": "CapexCode text,CapexDesc text,Active checkbox,RcdType text,Status dropdown,Category dropdown,Project dropdown,DateCalling date,DateStart date,DateComplete date,Account dropdown,AwardedAmt numeric",
     "CapitalExpenditureProjectSetupPath": "#txtCapexProjCode,#txtDesc,#chkActive,#capexProjRcdType",
-    "CapitalExpenditureProjectSetupColumn": "CapexProjCode text,CapexProjDesc text,Active checkbox,RcdType text"
+    "CapitalExpenditureProjectSetupColumn": "CapexProjCode text,CapexProjDesc text,Active checkbox,RcdType text",
+    "CashSetupPath": "#cashCode,#cashDesc,#cashName,#cashActive,cashAcc_input,currency_input",
+    "CashSetupColumn": "CashCode text,CashDesc text,CashName text,Active checkbox,CashAccount dropdown,CurrCode dropdown"
   },
 
   "GridPath": {
@@ -173,6 +175,7 @@
     "ActivityCategorySetupTree": "#bankouTreeView",
     "JobSetupTree": "#jobouTreeView",
     "PickupPointSetupTree": "#pickouTreeView",
-    "BankSetupTree": "#bankouTreeView"
+    "BankSetupTree": "#bankouTreeView",
+    "CashSetupTree": "#cashouTreeView"
   }
 }

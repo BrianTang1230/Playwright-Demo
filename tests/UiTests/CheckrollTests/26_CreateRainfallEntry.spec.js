@@ -89,6 +89,8 @@ test.describe.serial(`${formName} Tests`, async () => {
 
   // ---------------- Create Test ----------------
   test(`Create ${formName}`, async ({ page, db }) => {
+    await db.deleteData(deleteSQL, { Date: createValues[0], OU: ou[0] });
+
     const { uiVals, gridVals } = await CreateRainfallEntryCreate(
       page,
       sideMenu,
@@ -124,42 +126,42 @@ test.describe.serial(`${formName} Tests`, async () => {
   });
 
   // // ---------------- Edit Test ----------------
-  // test(`Edit ${formName} Without Saving`, async ({ page, db }) => {
-  //   const { uiVals, gridVals } = await CreateRainfallEntryEdit1(
-  //     page,
-  //     sideMenu,
-  //     paths,
-  //     columns,
-  //     createValues,
-  //     editValues,
-  //     gridPaths,
-  //     gridEditValues,
-  //     cellsIndex,
-  //     ou,
-  //   );
+  test(`Edit ${formName} Without Saving`, async ({ page, db }) => {
+    const { uiVals, gridVals } = await CreateRainfallEntryEdit1(
+      page,
+      sideMenu,
+      paths,
+      columns,
+      createValues,
+      editValues,
+      gridPaths,
+      gridEditValues,
+      cellsIndex,
+      ou,
+    );
 
-  //   const dbValues = await db.retrieveData(checkrollSQLCommand(formName), {
-  //     Date: createValues[0],
-  //   });
-  //   !dbValues &&
-  //     throwTestFailMsg("E1-DB-NF", formName, "Form record not found");
+    const dbValues = await db.retrieveData(checkrollSQLCommand(formName), {
+      Date: createValues[0],
+    });
+    !dbValues &&
+      throwTestFailMsg("E1-DB-NF", formName, "Form record not found");
 
-  //   const gridDbValues = await db.retrieveGridData(
-  //     checkrollGridSQLCommand(formName),
-  //     {
-  //       Date: createValues[0],
-  //     },
-  //   );
-  //   !gridDbValues &&
-  //     throwTestFailMsg("E1-DB-NF", formName, "Grid record not found");
-  //   const gridDbColumns = Object.keys(gridDbValues[0]);
+    const gridDbValues = await db.retrieveGridData(
+      checkrollGridSQLCommand(formName),
+      {
+        Date: createValues[0],
+      },
+    );
+    !gridDbValues &&
+      throwTestFailMsg("E1-DB-NF", formName, "Grid record not found");
+    const gridDbColumns = Object.keys(gridDbValues[0]);
 
-  //   await validateFormValues(createValues, columns, uiVals);
-  //   await validateDBValues([...uiVals, ou[0]], [...columns, "OU"], dbValues[0]);
+    await validateFormValues(createValues, columns, uiVals);
+    await validateDBValues([...uiVals, ou[0]], [...columns, "OU"], dbValues[0]);
 
-  //   await validateGridValues(gridCreateValues.join(";").split(";"), gridVals);
-  //   await validateDBValues(gridVals, gridDbColumns, gridDbValues[0]);
-  // });
+    await validateGridValues(gridCreateValues.join(";").split(";"), gridVals);
+    await validateDBValues(gridVals, gridDbColumns, gridDbValues[0]);
+  });
 
   // ---------------- Edit Test ----------------
   test(`Edit ${formName} With Saving`, async ({ page, db }) => {
@@ -218,8 +220,6 @@ test.describe.serial(`${formName} Tests`, async () => {
 
   // ---------------- After All ----------------
   test.afterAll(async ({ db }) => {
-    await db.deleteData(deleteSQL, { Date: createValues[0], OU: ou[0] });
-    await editJson(JsonPath, formName, "");
     console.log(`End Tests Running: ${formName}\n${"=".repeat(90)}`);
   });
 });

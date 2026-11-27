@@ -55,7 +55,7 @@ const gridPaths = GridPath[keyName + "Grid"].split(",");
 const cellsIndex = [[1, 2, 3, 4]];
 
 test.describe.serial(`${formName} Tests`, async () => {
-  if (region === "IND") test.skip(true);
+  region === "IND" && test.skip();
   // ---------------- Before All ----------------
   test.beforeAll("Setup Excel, DB, and initial data", async ({ excel }) => {
     // Change Current Form and Phase

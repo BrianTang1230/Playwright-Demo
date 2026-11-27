@@ -58,7 +58,7 @@ const cellsIndex = [
 ];
 
 test.describe.serial(`${formName} Tests`, () => {
-  if (region === "IND") test.skip(true);
+  region === "IND" && test.skip();
   // ---------------- Before All ----------------
   test.beforeAll("Setup Excel, DB, and initial data", async ({ db, excel }) => {
     // Change Current Form and Phase

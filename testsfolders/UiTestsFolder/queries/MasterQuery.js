@@ -1698,6 +1698,40 @@ function masterSQLCommand(formName) {
       `;
       break;
 
+      case 'Capital Expenditure Program Setup':
+      sqlCommand = `
+      SELECT A.CapexCode,
+      A.CapexDesc,
+      CASE A.Active
+        WHEN 1 THEN 'True'
+        WHEN 0 THEN 'False'
+      END AS Active,
+      CASE A.RcdType
+        WHEN 0 THEN 'User'
+        WHEN 1 THEN 'System'
+      END AS RcdType,
+      CASE A.Status
+        WHEN 'O' THEN 'Open'
+        WHEN 'C' THEN 'Complete'
+      END AS Status,
+      C.CapexCatCode + ' - ' + C.CapexCatDesc AS Category,
+      D.CapexProjCode + ' - ' + D.CapexProjDesc AS Project,
+      FORMAT(A.DateCall, 'dd/MM/yyyy') AS DateCalling,
+      FORMAT(A.DateStart, 'dd/MM/yyyy') AS DateStart,
+      FORMAT(A.DateComplete, 'dd/MM/yyyy') AS DateComplete,
+      E.AccNum + ' - ' + E.AccDesc AS Account,
+      A.AwardedAmt,
+      B.OUCode + ' - ' + B.OUDesc AS OU
+      FROM GMS_CapexStp A
+      LEFT JOIN GMS_OUStp B ON A.OUKey = B.OUKey
+      LEFT JOIN GMS_CapexCatStp C ON A.CapexCatKey = C.CapexCatKey
+      LEFT JOIN GMS_CapexProjStp D ON A.CapexProjKey = D.CapexProjKey
+      LEFT JOIN GMS_AccMas E ON A.CapexAcc = E.AccKey
+      WHERE A.CapexCode = @Code
+      AND B.OUCode + ' - ' + B.OUDesc = @OU
+      `;
+      break;
+
     default:
       throw new Error(`Unknown formName: ${formName}`);
   }

@@ -92,6 +92,11 @@ test.describe.serial(`${formName} Tests`, () => {
 
   // ---------------- Create Test ----------------
   test(`Create ${formName}`, async ({ page, db }) => {
+    await db.deleteData(deleteSQL, {
+      Date: createValues[0],
+      OU: ou[0],
+    });
+
     const { uiVals, gridVals } = await WorkerLoanDepositMaintenanceCreate(
       page,
       sideMenu,
@@ -217,15 +222,12 @@ test.describe.serial(`${formName} Tests`, () => {
     const dbValues = await db.retrieveData(checkrollSQLCommand(formName), {
       Date: createValues[0],
     });
+    
     dbValues && throwTestFailMsg("D-DB-RF", formName);
   });
 
   // ---------------- After All ----------------
   test.afterAll(async ({ db }) => {
-    await db.deleteData(deleteSQL, {
-      Date: createValues[0],
-      OU: ou[0],
-    });
     console.log(`End Tests Running: ${formName}\n${"=".repeat(90)}`);
   });
 });

@@ -77,6 +77,8 @@ test.describe.serial("Inter-OU Crop Harvesting (Loan To) Tests", async () => {
 
     await checkLength(paths, columns, createValues, editValues);
 
+    docNo = DocNo[keyName];
+
     console.log(`${"=".repeat(90)}\nStart Running: ${formName}`);
   });
 
@@ -94,6 +96,8 @@ test.describe.serial("Inter-OU Crop Harvesting (Loan To) Tests", async () => {
 
   // ---------------- Create Test ----------------
   test(`Create ${formName}`, async ({ page, db }) => {
+    await db.deleteData(deleteSQL, { DocNo: docNo, OU: ou[0] });
+
     const { uiVals, gridVals } = await InterOUCropHarvestingCreate(
       page,
       sideMenu,
@@ -228,13 +232,14 @@ test.describe.serial("Inter-OU Crop Harvesting (Loan To) Tests", async () => {
     const dbValues = await db.retrieveData(checkrollSQLCommand(formName), {
       DocNo: docNo,
     });
-    dbValues && throwTestFailMsg("D-DB-RF", formName);
+
+    dbValues
+      ? throwTestFailMsg("D-DB-RF", formName)
+      : await editJson(JsonPath, formName, "");
   });
 
   // ---------------- After All ----------------
   test.afterAll(async ({ db }) => {
-    await db.deleteData(deleteSQL, { DocNo: docNo, OU: ou[0] });
-    await editJson(JsonPath, formName, "");
     console.log(`End Tests Running: ${formName}\n${"=".repeat(90)}`);
   });
 });

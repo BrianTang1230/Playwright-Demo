@@ -94,6 +94,12 @@ test.describe.serial(`${formName} Tests`, () => {
 
   // ---------------- Create Test ----------------
   test(`Create ${formName}`, async ({ page, db }) => {
+    await db.deleteData(deleteSQL, {
+      Date: createValues[0],
+      Gang: createValues[1],
+      OU: ou[0],
+    });
+
     const { uiVals, gridVals } = await WorkerMonthlyTaxDeductionCreate(
       page,
       sideMenu,
@@ -215,17 +221,12 @@ test.describe.serial(`${formName} Tests`, () => {
       Date: createValues[0],
       Gang: createValues[1],
     });
+
     dbValues && throwTestFailMsg("D-DB-RF", formName);
   });
 
   // ---------------- After All ----------------
   test.afterAll(async ({ db }) => {
-    await db.deleteData(deleteSQL, {
-      Date: createValues[0],
-      Gang: createValues[1],
-      OU: ou[0],
-    });
-    await editJson(JsonPath, formName, "");
     console.log(`End Tests Running: ${formName}\n${"=".repeat(90)}`);
   });
 });

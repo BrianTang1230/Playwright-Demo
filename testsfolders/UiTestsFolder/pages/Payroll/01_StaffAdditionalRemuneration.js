@@ -1,4 +1,5 @@
 import { SelectOU, runStep } from "@UiFolder/functions/comFuncs";
+import { region } from "@utils/commonFunctions/GlobalSetup";
 import {
   inputGridValues,
   inputFormValues,
@@ -35,7 +36,11 @@ export async function StaffAdditionalRemunerationCreate(
   });
 
   await runStep("Input transaction data", async () => {
-    for (let i = 0; i < paths.slice(0, 3).length; i++) {
+    for (
+      let i = 0;
+      i < region === "MY" ? paths.slice(0, 3).length : paths.slice(0, 4).length;
+      i++
+    ) {
       await inputFormValues(page, paths[i], columns[i], values[i]);
     }
   });
@@ -89,7 +94,11 @@ export async function StaffAdditionalRemunerationEdit1(
   });
 
   await runStep("Edit transaction", async () => {
-    for (let i = 0; i < paths.slice(0, 3).length; i++) {
+    for (
+      let i = 0;
+      i < region === "MY" ? paths.slice(0, 3).length : paths.slice(0, 4).length;
+      i++
+    ) {
       await inputFormValues(page, paths[i], columns[i], newValues[i]);
     }
   });
@@ -149,7 +158,11 @@ export async function StaffAdditionalRemunerationEdit2(
   });
 
   await runStep("Edit transaction", async () => {
-    for (let i = 0; i < paths.slice(0, 3).length; i++) {
+    for (
+      let i = 0;
+      i < region === "MY" ? paths.slice(0, 3).length : paths.slice(0, 4).length;
+      i++
+    ) {
       await inputFormValues(page, paths[i], columns[i], newValues[i]);
     }
   });

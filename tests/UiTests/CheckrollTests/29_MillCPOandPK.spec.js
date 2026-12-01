@@ -90,6 +90,13 @@ test.describe.skip(`${formName} Tests`, async () => {
 
   // ---------------- Create Test ----------------
   test(`Create ${formName}`, async ({ page, db }) => {
+    await db.deleteData(deleteSQL, {
+      FYear: createValues[0],
+      Period: createValues[1],
+      Div: createValues[2],
+      OU: ou[0],
+    });
+
     const { uiVals, gridVals } = await MillCPOandPKCreate(
       page,
       sideMenu,
@@ -220,13 +227,6 @@ test.describe.skip(`${formName} Tests`, async () => {
 
   // ---------------- After All ----------------
   test.afterAll(async ({ db }) => {
-    await db.deleteData(deleteSQL, {
-      FYear: createValues[0],
-      Period: createValues[1],
-      Div: createValues[2],
-      OU: ou[0],
-    });
-    await editJson(JsonPath, formName, "");
     console.log(`End Tests Running: ${formName}\n${"=".repeat(90)}`);
   });
 });

@@ -45,8 +45,6 @@ export async function WorkerAdditionalRemunerationCreate(
     }
   });
 
-  region === "IND" && (await sideMenu.rejectBtn.click());
-
   await runStep("Add and create grid item", async () => {
     for (let i = 0; i < gridPaths.length; i++) {
       i === 0
@@ -103,7 +101,6 @@ export async function WorkerAdditionalRemunerationEdit1(
       await inputFormValues(page, paths[i], columns[i], newValues[i]);
     }
   });
-
 
   await runStep("Edit grid item", async () => {
     for (let i = 0; i < gridPaths.length; i++) {

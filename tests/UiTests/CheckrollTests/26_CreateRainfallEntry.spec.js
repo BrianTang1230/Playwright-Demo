@@ -215,6 +215,7 @@ test.describe.serial(`${formName} Tests`, async () => {
     const dbValues = await db.retrieveData(checkrollSQLCommand(formName), {
       Date: editValues[0],
     });
+    
     dbValues && throwTestFailMsg("D-DB-RF", formName);
   });
 

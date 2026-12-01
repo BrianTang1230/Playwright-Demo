@@ -1,8 +1,8 @@
 {
   "JsonPath": "utils/data/uidata/payrollData.json",
   "InputPath": {
-    "StaffAdditionalRemunerationPath": "#StaffAddRemMonth,cboDept_input,#txtRemarks,#txtStatus",
-    "StaffAdditionalRemunerationColumn": "StaffAddRemDate date,Department dropdown,Remarks text,Status text",
+    "StaffAdditionalRemunerationPath": "#StaffAddRemMonth,cboDept_input,#txtRemarks,#txtStatus,cboType_input",
+    "StaffAdditionalRemunerationColumn": "StaffAddRemDate date,Department dropdown,Remarks text,Status text,Type dropdown",
     "StaffMonthlyTaxDeductionPath": "#PCBMonth,comboDepartment_input,#txtRemarks,#txtStatus",
     "StaffMonthlyTaxDeductionColumn": "PCBMonth date,Department dropdown,Remarks text,Status text",
     "StaffPreviousEmploymentTaxDeductionPath": "#StaffPCBMonth,comboDepartment_input,#txtRemarks,#txtStatus",

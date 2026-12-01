@@ -84,6 +84,8 @@ test.describe.serial(`${formName} Tests`, () => {
 
     await checkLength(dwPaths, dwCols, createValues, editValues);
 
+    docNo = DocNo[keyName];
+
     console.log(`${"=".repeat(90)}\nStart Running: ${formName}`);
   });
 

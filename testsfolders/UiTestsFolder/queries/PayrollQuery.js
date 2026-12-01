@@ -16,6 +16,10 @@ function payrollSQLCommand(formName) {
         ) AS StaffAddRemDate,
         B.DeptCode + ' - ' + B.DeptDesc AS Department,
         A.Remarks,
+        CASE A.Type
+          WHEN 'OTH' THEN 'Other'
+          WHEN 'THR' THEN 'Holiday Allowance (THR)'
+        END AS Type,
         CASE A.Status
           WHEN 'O' THEN 'OPEN'
           WHEN 'C' THEN 'CLOSED'

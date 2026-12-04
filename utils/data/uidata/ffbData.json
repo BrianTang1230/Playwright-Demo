@@ -28,9 +28,7 @@
     "DailyProcurementRatePath": "#monthPicker,Region_input,Currency_input,#txtStatus,#Remarks",
     "DailyProcurementRateColumn": "Month date,Region dropdown,Currency text,Status text,Remarks text",
     "DailyFFBProcurementRatePath": "#dpRateDate,#Remarks,#txtStatus",
-    "DailyFFBProcurementRateColumn": "RateDate date,Remarks text,Status text",
-    "FFBProcurementPaymentPath": "#FromDatePicker,#ToDatePicker,#txtStatus,#Remarks,",
-    "FFBProcurementPaymentColumn": ""
+    "DailyFFBProcurementRateColumn": "RateDate date,Remarks text,Status text"
   },
   "GridPath": {
     "MonthlyMPOBPriceGrid": "#PriceDetGrid > .k-grid-content > .k-selectable > tbody",
@@ -45,8 +43,7 @@
     "FFBUnitCostAdjustment(Block)Grid": "#DetailGrid > .k-grid-content > .k-selectable > tbody",
     "DailyRatebyPalmAgeGrid": "#RatePAgeDetGrid > .k-grid-content > .k-selectable > tbody",
     "DailyProcurementRateGrid": "#RateDetGrid > .k-grid-content > .k-selectable > tbody",
-    "DailyFFBProcurementRateGrid": "#DailyFFBProcurementRateGrid > .k-grid-content > .k-selectable > tbody",
-    "FFBProcurementPaymentGrid": ""
+    "DailyFFBProcurementRateGrid": "#DailyFFBProcurementRateGrid > .k-grid-content > .k-selectable > tbody"
   },
   "DocNo": {
     "FFBAdvancePayment": "ADV2605041",

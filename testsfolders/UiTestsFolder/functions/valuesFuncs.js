@@ -4,9 +4,9 @@ import {
   getCurrForm,
   getCurrPhase,
 } from "./comFuncs";
+import { region } from "@utils/commonFunctions/GlobalSetup";
 import Data from "@utils/data/uidata/loginData.json";
 
-const region = process.env.REGION || Data.Region;
 let currForm = "";
 let currPhase = "";
 
@@ -41,9 +41,11 @@ export async function validateFormValues(inputValues, columns, uiValues) {
     )
       continue;
 
+      console.log(columns[i]);
     if (columns[i].includes("numeric")) {
       const inpVal = normalizeNumber(String(localInputValues[i]).trim());
       const uiVal = normalizeNumber(String(localUiValues[i]).trim());
+      console.log(uiVal, inpVal);
       localInputValues[i] = String(inpVal);
       localUiValues[i] = String(uiVal);
     }
@@ -284,7 +286,6 @@ export async function inputFormValues(page, path, col, value) {
   if (String(value).trim() === "NA" || String(value).trim() === "AF") {
     return;
   }
-
   col = String(col || "").toLowerCase();
   try {
     const element = await getElementByPath(page, path);
@@ -419,7 +420,7 @@ export async function inputTreeViewValues(page, treeViewPath, treeViewValues) {
   try {
     if (
       !page ||
-       typeof treeViewPath !== "object" ||
+      typeof treeViewPath !== "object" ||
       !Array.isArray(treeViewValues)
     ) {
       throw new TypeError("Page, tree selector, and tree values are required.");

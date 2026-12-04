@@ -1,4 +1,4 @@
-import { test } from "@utils/commonFunctions/GlobalSetup";
+import { region, test } from "@utils/commonFunctions/GlobalSetup";
 import { allPhases } from "@utils/data/uidata/globalData.json";
 import LoginPage from "@UiFolder/pages/General/LoginPage";
 import SideMenuPage from "@UiFolder/pages/General/SideMenuPage";
@@ -103,6 +103,7 @@ test.describe.serial(`${formName} Tests`, () => {
       Region: createValues[1],
     });
     !dbValues && throwTestFailMsg("C-DB-NF", formName, "Form record not found");
+
     const gridDbValues = await db.retrieveGridData(
       ffbGridSQLCommand(formName),
       {

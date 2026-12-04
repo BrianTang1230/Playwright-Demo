@@ -1,4 +1,4 @@
-import { test } from "@utils/commonFunctions/GlobalSetup";
+import { region, test } from "@utils/commonFunctions/GlobalSetup";
 import { expect } from "@playwright/test";
 import ConnectExcel from "@utils/excel/ConnectExcel";
 import ApiCallBase from "@ApiFolder/pages/ApiPages.js";
@@ -28,7 +28,7 @@ test.describe.serial("Main Nursery Received API Test", () => {
     [createValues, editValues] = await excel.loadExcelValues(
       sheetName,
       formName,
-      { isUI: false }
+      { isUI: false },
     );
     apiObj = new ApiCallBase(null, "", formName, NurseryJsonPath);
   });
@@ -55,7 +55,7 @@ test.describe.serial("Main Nursery Received API Test", () => {
       {
         key: "MRcvKey",
         num: "MRcvNum",
-      }
+      },
     );
     mrcvKey = key;
     mrcvNum = num;
@@ -70,7 +70,7 @@ test.describe.serial("Main Nursery Received API Test", () => {
 
   test("Get all Main Nursery Received transaction", async ({ api }) => {
     apiObj.setUrl(
-      `${nurUrl}/nur/odata/NurRcv?$format=json&$orderby=MRcvDate%20desc,MRcvKey&$select=MRcvKey,MRcvNum,StatusDesc,OUCode,NurBatchCodeDesc,SgtQty,DbtQty,Remarks,MRcvDate,CreatedByCode&%24inlinecount=allpages&%24format=json&%24top=20&%24filter=(OUCode%20eq%20%27PMCE%27%20and%20(MRcvDate%20ge%20datetime%27${currentDate}T00%3A00%3A00%27%20and%20MRcvDate%20le%20datetime%27${currentDate}T00%3A00%3A00%27))`
+      `${nurUrl}/nur/odata/NurRcv?$format=json&$orderby=MRcvDate%20desc,MRcvKey&$select=MRcvKey,MRcvNum,StatusDesc,OUCode,NurBatchCodeDesc,SgtQty,DbtQty,Remarks,MRcvDate,CreatedByCode&%24inlinecount=allpages&%24format=json&%24top=20&%24filter=(OUCode%20eq%20%27PMCE%27%20and%20(MRcvDate%20ge%20datetime%27${currentDate}T00%3A00%3A00%27%20and%20MRcvDate%20le%20datetime%27${currentDate}T00%3A00%3A00%27))`,
     );
     await apiObj.getAll();
   });

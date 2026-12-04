@@ -1,4 +1,4 @@
-import { test } from "@utils/commonFunctions/GlobalSetup";
+import { region, test } from "@utils/commonFunctions/GlobalSetup";
 import { allPhases } from "@utils/data/uidata/globalData.json";
 import LoginPage from "@UiFolder/pages/General/LoginPage";
 import SideMenuPage from "@UiFolder/pages/General/SideMenuPage";
@@ -71,7 +71,7 @@ test.describe.serial(`${formName} Tests`, async () => {
 
     await checkLength(paths, columns, createValues, editValues);
 
-    docNo = DocNo[keyName];
+    docNo = DocNo[keyName + region];
 
     console.log(`${"=".repeat(90)}\nStart Running: ${formName}`);
   });

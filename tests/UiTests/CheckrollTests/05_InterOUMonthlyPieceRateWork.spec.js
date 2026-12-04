@@ -74,7 +74,7 @@ test.describe.serial("Inter-OU Monthly Piece Rate Work Tests", async () => {
 
     await checkLength(paths, columns, createValues, editValues);
 
-    docNo = DocNo[keyName];
+    docNo = DocNo[keyName + region];
 
     console.log(`${"=".repeat(90)}\nStart Running: ${formName}`);
   });

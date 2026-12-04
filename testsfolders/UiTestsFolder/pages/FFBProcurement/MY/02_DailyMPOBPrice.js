@@ -92,6 +92,7 @@ export async function DailyMPOBPriceEdit1(
       [year, month, values[1]],
       ["Year", "Month", "Region"],
       ["Typing", "Numeric", "Dropdown"],
+      values[1],
     );
   });
 
@@ -149,6 +150,7 @@ export async function DailyMPOBPriceEdit2(
       [year, month, values[1]],
       ["Year", "Month", "Region"],
       ["Typing", "Numeric", "Dropdown"],
+      value[1],
     );
   });
 
@@ -190,6 +192,7 @@ export async function DailyMPOBPriceDelete(page, sideMenu, values, ou, docNo) {
       [year, month, values[1]],
       ["Year", "Month", "Region"],
       ["Typing", "Numeric", "Dropdown"],
+      value[1],
     );
   });
 

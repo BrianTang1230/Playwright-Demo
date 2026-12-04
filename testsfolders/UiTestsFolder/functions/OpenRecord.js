@@ -41,6 +41,7 @@ export async function FilterTransactionBy1AndMoreCriterias(
   keywords = [],
   filterColumns = [],
   inputKeywordsWith = [],
+  keyword,
 ) {
   // Input OU and Date
   await page

@@ -35,12 +35,10 @@ export async function StaffAdditionalRemunerationCreate(
     );
   });
 
+  let actualPaths = region === "MY" ? paths.slice(0, 4) : paths.slice(0, 5);
+
   await runStep("Input transaction data", async () => {
-    for (
-      let i = 0;
-      i < region === "MY" ? paths.slice(0, 3).length : paths.slice(0, 4).length;
-      i++
-    ) {
+    for (let i = 0; i < actualPaths.length; i++) {
       await inputFormValues(page, paths[i], columns[i], values[i]);
     }
   });
@@ -93,12 +91,10 @@ export async function StaffAdditionalRemunerationEdit1(
     );
   });
 
+  let actualPaths = region === "MY" ? paths.slice(0, 4) : paths.slice(0, 5);
+
   await runStep("Edit transaction", async () => {
-    for (
-      let i = 0;
-      i < region === "MY" ? paths.slice(0, 3).length : paths.slice(0, 4).length;
-      i++
-    ) {
+    for (let i = 0; i < actualPaths.length; i++) {
       await inputFormValues(page, paths[i], columns[i], newValues[i]);
     }
   });
@@ -157,12 +153,10 @@ export async function StaffAdditionalRemunerationEdit2(
     );
   });
 
+  let actualPaths = region === "MY" ? paths.slice(0, 4) : paths.slice(0, 5);
+
   await runStep("Edit transaction", async () => {
-    for (
-      let i = 0;
-      i < region === "MY" ? paths.slice(0, 3).length : paths.slice(0, 4).length;
-      i++
-    ) {
+    for (let i = 0; i < actualPaths.length; i++) {
       await inputFormValues(page, paths[i], columns[i], newValues[i]);
     }
   });

@@ -1,4 +1,4 @@
-import { test } from "@utils/commonFunctions/GlobalSetup";
+import { region, test } from "@utils/commonFunctions/GlobalSetup";
 import { expect } from "@playwright/test";
 import ConnectExcel from "@utils/excel/ConnectExcel";
 import ApiCallBase from "@ApiFolder/pages/ApiPages.js";
@@ -28,7 +28,7 @@ test.describe.serial("Main Nursery Transfer/Loss API Test", () => {
     [createValues, editValues] = await excel.loadExcelValues(
       sheetName,
       formName,
-      { isUI: false }
+      { isUI: false },
     );
     apiObj = new ApiCallBase(null, "", formName, NurseryJsonPath);
   });
@@ -53,7 +53,7 @@ test.describe.serial("Main Nursery Transfer/Loss API Test", () => {
       {
         key: "MTrnKey",
         num: "MTrnNum",
-      }
+      },
     );
 
     mtrnKey = key;
@@ -69,7 +69,7 @@ test.describe.serial("Main Nursery Transfer/Loss API Test", () => {
 
   test("Get all Main Nursery Transfer/Loss transaction", async ({ api }) => {
     apiObj.setUrl(
-      `${nurUrl}/nur/odata/NurTrn?$format=json&$orderby=MTrnDate%20desc,MTrnKey&$select=MTrnKey,MTrnNum,StatusDesc,OUCode,NurBatchCodeDesc,Type,BlockCode,TrnQty,MTrnDate,AccNum,AccCodeAccDesc,TransTypeDesc,CreatedByCode&%24inlinecount=allpages&%24format=json&%24top=20&%24filter=(OUCode%20eq%20%27PMCE%27%20and%20(MTrnDate%20ge%20datetime%27${currentDate}T00%3A00%3A00%27%20and%20MTrnDate%20le%20datetime%27${currentDate}T00%3A00%3A00%27))`
+      `${nurUrl}/nur/odata/NurTrn?$format=json&$orderby=MTrnDate%20desc,MTrnKey&$select=MTrnKey,MTrnNum,StatusDesc,OUCode,NurBatchCodeDesc,Type,BlockCode,TrnQty,MTrnDate,AccNum,AccCodeAccDesc,TransTypeDesc,CreatedByCode&%24inlinecount=allpages&%24format=json&%24top=20&%24filter=(OUCode%20eq%20%27PMCE%27%20and%20(MTrnDate%20ge%20datetime%27${currentDate}T00%3A00%3A00%27%20and%20MTrnDate%20le%20datetime%27${currentDate}T00%3A00%3A00%27))`,
     );
     await apiObj.getAll();
   });

@@ -81,7 +81,7 @@ test.describe.serial(`${formName} Tests`, () => {
       hasFilter: true,
     });
 
-    docNo = DocNo[keyName];
+    docNo = DocNo[keyName + region];
 
     console.log(`${"=".repeat(90)}\nStart Running: ${formName}`);
   });

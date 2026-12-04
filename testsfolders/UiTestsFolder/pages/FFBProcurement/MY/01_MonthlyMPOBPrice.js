@@ -77,6 +77,7 @@ export async function MonthlyMPOBPriceEdit1(
   cellsIndex,
   ou,
 ) {
+  console.log("Hi");
   await runStep("Filter transaction", async () => {
     await FilterTransactionBy1AndMoreCriterias(
       page,
@@ -84,6 +85,7 @@ export async function MonthlyMPOBPriceEdit1(
       [values[0], values[1]],
       ["Year", "Region"],
       ["Typing", "Dropdown"],
+      values[0],
     );
   });
 
@@ -138,6 +140,7 @@ export async function MonthlyMPOBPriceEdit2(
       [values[0], values[1]],
       ["Year", "Region"],
       ["Typing", "Dropdown"],
+      values[0],
     );
   });
 
@@ -182,6 +185,7 @@ export async function MonthlyMPOBPriceDelete(
       [values[0], values[1]],
       ["Year", "Region"],
       ["Typing", "Dropdown"],
+      values[0],
     );
   });
 

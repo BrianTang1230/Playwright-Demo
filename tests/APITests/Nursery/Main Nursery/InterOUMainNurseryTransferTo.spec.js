@@ -1,4 +1,4 @@
-import { test } from "@utils/commonFunctions/GlobalSetup";
+import { region, test } from "@utils/commonFunctions/GlobalSetup";
 import { expect } from "@playwright/test";
 import ConnectExcel from "@utils/excel/ConnectExcel";
 import ApiCallBase from "@ApiFolder/pages/ApiPages.js";
@@ -30,7 +30,7 @@ test.describe.serial("Inter-OU Pre Nursery Transfer To API Test", () => {
     [createValues, editValues] = await excel.loadExcelValues(
       sheetName,
       formName,
-      { isUI: false }
+      { isUI: false },
     );
     apiObj = new ApiCallBase(null, "", formName, NurseryJsonPath);
   });
@@ -61,7 +61,7 @@ test.describe.serial("Inter-OU Pre Nursery Transfer To API Test", () => {
         num: "IMTrnNum",
         ou: "FromOUKey",
         transType: "TransTypeKey",
-      }
+      },
     );
 
     mInterOUTrnKey = key;
@@ -73,7 +73,7 @@ test.describe.serial("Inter-OU Pre Nursery Transfer To API Test", () => {
   test("Get Inter-OU Pre Nursery Transfer To by HdrKey", async ({ api }) => {
     const keyToUse = mInterOUTrnKey || savedKey;
     apiObj.setUrl(
-      `${nurUrl}/nur/odata/NurInterMTrn?HdrKey=${keyToUse}&$format=json`
+      `${nurUrl}/nur/odata/NurInterMTrn?HdrKey=${keyToUse}&$format=json`,
     );
     await apiObj.getByKey();
   });
@@ -82,7 +82,7 @@ test.describe.serial("Inter-OU Pre Nursery Transfer To API Test", () => {
     api,
   }) => {
     apiObj.setUrl(
-      `${nurUrl}/nur/odata/NurInterMTrn?$format=json&$orderby=TrnDate%20desc,MInterOUTrnKey&$select=MInterOUTrnKey,IMTrnNum,StatusDesc,FromOUCode,ToOUCode,NurBatchCodeDesc,ToNurBatchCodeDesc,CCIDCodeDesc,STQty,TrnDate,AccNum,AccCodeAccDesc,TransTypeDesc,CreatedByCode&%24inlinecount=allpages&%24format=json&%24top=20&%24filter=(FromOUCode%20eq%20%27PMCE%27%20and%20(TrnDate%20ge%20datetime%27${currentDate}T00%3A00%3A00%27%20and%20TrnDate%20le%20datetime%27${currentDate}T00%3A00%3A00%27))`
+      `${nurUrl}/nur/odata/NurInterMTrn?$format=json&$orderby=TrnDate%20desc,MInterOUTrnKey&$select=MInterOUTrnKey,IMTrnNum,StatusDesc,FromOUCode,ToOUCode,NurBatchCodeDesc,ToNurBatchCodeDesc,CCIDCodeDesc,STQty,TrnDate,AccNum,AccCodeAccDesc,TransTypeDesc,CreatedByCode&%24inlinecount=allpages&%24format=json&%24top=20&%24filter=(FromOUCode%20eq%20%27PMCE%27%20and%20(TrnDate%20ge%20datetime%27${currentDate}T00%3A00%3A00%27%20and%20TrnDate%20le%20datetime%27${currentDate}T00%3A00%3A00%27))`,
     );
     await apiObj.getAll();
   });
@@ -117,7 +117,7 @@ test.describe.serial("Inter-OU Pre Nursery Transfer To API Test", () => {
         num: "IMTrnNum",
         ou: "FromOUKey",
         transType: "TransTypeKey",
-      }
+      },
     );
 
     transTypeKey = transType;
@@ -131,7 +131,7 @@ test.describe.serial("Inter-OU Pre Nursery Transfer To API Test", () => {
     const transTypeToUse = transTypeKey || savedTransTypeKey;
 
     apiObj.setUrl(
-      `${nurUrl}/nur/api/NurInterMTrnPost?OUKey=${ouToUse}&TransTypeKey=${transTypeToUse}&key=${keyToUse}`
+      `${nurUrl}/nur/api/NurInterMTrnPost?OUKey=${ouToUse}&TransTypeKey=${transTypeToUse}&key=${keyToUse}`,
     );
     await apiObj.delete();
   });

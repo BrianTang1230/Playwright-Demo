@@ -1,4 +1,4 @@
-// import { test } from "@utils/commonFunctions/GlobalSetup";
+// import { region, test } from "@utils/commonFunctions/GlobalSetup";
 // import LoginPage from "@UiFolder/pages/General/LoginPage";
 // import SideMenuPage from "@UiFolder/pages/General/SideMenuPage";
 // import editJson from "@utils/commonFunctions/EditJson";
@@ -46,7 +46,7 @@
 
 //     await checkLength(paths, columns, createValues, editValues);
 
-//     docNo = DocNo[keyName];
+//     docNo = DocNo[keyName+region];
 //     if (docNo)
 //console.log(`${"=".repeat(90)}\nStart Running: ${formName}`);
 //   });

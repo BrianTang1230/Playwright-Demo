@@ -1,3 +1,4 @@
+import { region } from "@utils/commonFunctions/GlobalSetup";
 import { throwTestFailMsg } from "@UiFolder/functions/comFuncs";
 import fs from "fs";
 import path from "path";
@@ -24,7 +25,7 @@ export default async function editJson(json, formName, value, isUi = true) {
   if (!isUi) {
     content.ID[key] = value;
   } else {
-    content.DocNo[key] = value;
+    content.DocNo[key + region] = value;
   }
 
   try {

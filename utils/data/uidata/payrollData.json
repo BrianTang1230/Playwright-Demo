@@ -29,12 +29,20 @@
     "StaffPrecedingTaxGrid": "//*[@id='staffPreTaxSubDetGrid']/div[3]/table"
   },
   "DocNo": {
-    "StaffAdditionalRemuneration": "",
-    "StaffIncomeDeclarationEAForm": "EAF0000020",
-    "StaffCP38": "",
-    "StaffIncomeDeclaration(EAForm)": "",
-    "StaffAdvancePayment": "",
-    "StaffPrecedingTax": "PT00000053",
-    "StaffPrecedingTax(PPh21)": ""
+    "StaffAdditionalRemunerationMY": "",
+    "StaffIncomeDeclarationEAFormMY": "EAF0000020",
+    "StaffCP38MY": "",
+    "StaffIncomeDeclaration(EAForm)MY": "",
+    "StaffAdvancePaymentMY": "",
+    "StaffPrecedingTaxMY": "PT00000053",
+    "StaffPrecedingTax(PPh21)MY": "",
+    "StaffAdditionalRemunerationIND": "",
+    "StaffIncomeDeclarationEAFormIND": "EAF0000020",
+    "StaffCP38IND": "",
+    "StaffIncomeDeclaration(EAForm)IND": "",
+    "StaffAdvancePaymentMYIND": "",
+    "StaffAdvancePaymentIND": "",
+    "StaffPrecedingTaxIND": "PT00000053",
+    "StaffPrecedingTax(PPh21)IND": ""
   }
 }

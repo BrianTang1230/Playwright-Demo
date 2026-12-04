@@ -88,6 +88,7 @@ export async function MillCPOandPKEdit1(
       [values[0], values[1], gridCreatevalues[2]],
       ["FY", "Period", "Div"],
       ["Typing", "Typing", "Dropdown"],
+      values[0],
     );
   });
 
@@ -140,8 +141,10 @@ export async function MillCPOandPKEdit2(
     await FilterTransactionBy1AndMoreCriterias(
       page,
       ou[0],
+      [values[0], values[1], gridCreatevalues[2]],
       ["FY", "Period", "Div"],
       ["Typing", "Typing", "Dropdown"],
+      values[0],
     );
   });
 
@@ -173,13 +176,14 @@ export async function MillCPOandPKEdit2(
 }
 
 export async function MillCPOandPKDelete(page, sideMenu, values, ou, docNo) {
-  await FilterRecordByOUAndDate(page, values, ou[0], docNo, 3);
   await runStep("Filter transaction", async () => {
     await FilterTransactionBy1AndMoreCriterias(
       page,
       ou[0],
+      [values[0], values[1], gridCreatevalues[2]],
       ["FY", "Period", "Div"],
       ["Typing", "Typing", "Dropdown"],
+      values[0],
     );
   });
 

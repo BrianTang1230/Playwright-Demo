@@ -30,6 +30,7 @@ export async function DailyMPOBPriceCreate(
   });
 
   await runStep("Select OU", async () => {
+    await page.waitForTimeout(2000);
     await SelectOU(
       page,
       "div.viewModeOU.pinOU .k-dropdown-wrap .k-select",

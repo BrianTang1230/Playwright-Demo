@@ -98,7 +98,7 @@ export async function FilterTransactionBy1AndMoreCriterias(
   // Wait for loading
   await page.locator(".k-loading-image").first().waitFor({ state: "detached" });
   await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(1500); //Wait 1.5s to prevent slow loading in some forms
+  await page.waitForTimeout(2000); //Wait 2s to prevent slow loading in some forms
 }
 
 export async function FilterTransactionBy2And1Criterias(
@@ -156,7 +156,7 @@ export async function FilterTransactionBy2And1Criterias(
   // Wait for loading
   await page.locator(".k-loading-image").first().waitFor({ state: "detached" });
   await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(1500); //Wait 1.5s to prevent slow loading in some forms
+  await page.waitForTimeout(2000); //Wait 2s to prevent slow loading in some forms
 }
 
 export async function FilterTransactionByFixedUQF(
@@ -199,8 +199,7 @@ export async function FilterTransactionByFixedUQF(
   // Wait for loading
   await page.locator(".k-loading-image").first().waitFor({ state: "detached" });
   await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(1500); //Wait 1.5s to prevent slow loading in some forms
-}
+  await page.waitForTimeout(2000); //Wait 2s to prevent slow loading in some forms
 
 export async function FilterRecordByOUAndDate(
   page,

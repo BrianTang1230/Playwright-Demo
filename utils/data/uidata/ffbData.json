@@ -48,6 +48,9 @@
   "DocNo": {
     "FFBAdvancePayment": "ADV2605041",
     "OtherSubsidy": "SUB2605032",
-    "FFBDeduction": ""
+    "FFBDeduction": "",
+    "FFBAdvancePaymentMY": "",
+    "OtherSubsidyMY": "",
+    "FFBDeductionMY": ""
   }
 }

@@ -26,6 +26,7 @@ export async function MonthlyMPOBPriceCreate(
   });
 
   await runStep("Select OU", async () => {
+    await page.waitForTimeout(2000);
     await SelectOU(
       page,
       "div.viewModeOU.pinOU .k-dropdown-wrap .k-select",
@@ -77,7 +78,6 @@ export async function MonthlyMPOBPriceEdit1(
   cellsIndex,
   ou,
 ) {
-  console.log("Hi");
   await runStep("Filter transaction", async () => {
     await FilterTransactionBy1AndMoreCriterias(
       page,

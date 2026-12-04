@@ -199,7 +199,8 @@ export async function FilterTransactionByFixedUQF(
   // Wait for loading
   await page.locator(".k-loading-image").first().waitFor({ state: "detached" });
   await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(2000); //Wait 2s to prevent slow loading in some forms
+  await page.waitForTimeout(2000); //Wait 2s to prevent slow loading in some forms}
+}
 
 export async function FilterRecordByOUAndDate(
   page,
@@ -281,69 +282,8 @@ export async function FilterRecordByDateRange(
   await page.waitForLoadState("networkidle");
 }
 
-export async function FilterRecordByOU(
-  page,
-  date,
-  ou,
-  keyword,
-  times = [1, 1],
-) {
-  await page
-    .locator('input[name="comboBoxCompulSearchParam_input"]')
-    .first()
-    .fill(ou);
-  await page.getByRole("button", { name: "+", exact: true }).click();
-
-  const seletor = await page
-    .locator("#tabstrip-2")
-    .getByText("Choose a Column to Filter")
-    .nth(1);
-  await seletor.click();
-  for (let i = 0; i < times[0]; i++) {
-    await seletor.press("ArrowDown");
-  }
-  await seletor.press("Enter");
-
-  await page.getByRole("combobox").nth(4).fill(date);
-
-  await page.getByRole("button", { name: "+", exact: true }).click();
-
-  const seletor2 = await page
-    .locator("#tabstrip-2")
-    .getByText("Choose a Column to Filter")
-    .nth(2);
-  await seletor2.click();
-  for (let i = 0; i < times[1]; i++) {
-    await seletor2.press("ArrowDown");
-  }
-  await seletor2.press("Enter");
-
-  const paramInput = page.locator("[name='comboBoxSearchParam_input']").nth(-1);
-  await paramInput.type(keyword);
-  await page
-    .locator("#comboBoxSearchParam_listbox li", { hasText: keyword })
-    .first()
-    .waitFor({ state: "visible" });
-  await paramInput.press("Enter");
-
-  await page.getByRole("button", { name: "  Apply Filter" }).click();
-  await page
-    .getByRole("gridcell", { name: new RegExp(keyword.slice(0, 4)) })
-    .first()
-    .click();
-  await page.getByRole("button", { name: "   Open Transaction" }).click();
-
-  // Wait for loading
-  await page.locator(".k-loading-image").first().waitFor({ state: "detached" });
-  await page.waitForLoadState("networkidle");
-}
-
 export async function FilterForUnsaveChecking(page, keyword) {
   await page.getByRole("button", { name: "  Apply Filter" }).click();
-  // await page
-  //   .getByRole("gridcell", { name: new RegExp(keyword.slice(0, 4)) })
-  //   .first()
-  //   .click();
   await page
     .getByRole("gridcell", {
       name: new RegExp(keyword.slice(0, 4)),

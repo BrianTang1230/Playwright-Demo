@@ -199,7 +199,7 @@ export async function FilterTransactionByFixedUQF(
   // Wait for loading
   await page.locator(".k-loading-image").first().waitFor({ state: "detached" });
   await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(2000); //Wait 2s to prevent slow loading in some forms}
+  await page.waitForTimeout(2000); //Wait 2s to prevent slow loading in some forms
 }
 
 export async function FilterRecordByOUAndDate(
